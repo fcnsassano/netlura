@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- Informa ao navegador que este documento usa HTML5 -->
+<html lang="pt-br">
+<!-- Elemento raiz da página, com idioma definido como português do Brasil -->
+<head>
+    <meta charset="UTF-8">
+    <!-- Define a codificação de caracteres para suportar acentos e símbolos -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Faz a página se adaptar corretamente a celulares e tablets -->
+
+    <title>Netflix</title>
+    <!-- Define o título exibido na aba do navegador -->
+
+    <link rel="stylesheet" href="./styles.css">
+    <!-- Conecta o arquivo CSS responsável pela aparência da página -->
+</head>
+<body>
+    <!-- Início do conteúdo visível da página -->
+
+    <main>
+        <!-- Área principal do conteúdo da tela -->
+
+        <header>
+            <!-- Cabeçalho principal com título, texto de apoio e botão de tema -->
+            <h1>Quem está assistindo?</h1>
+            <!-- Título principal da página -->
+
+            <p>Selecione um perfil para continuar.</p>
+            <!-- Texto complementar orientando o usuário -->
+
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Alternar entre modo escuro e modo claro" aria-pressed="false">
+                ☀️ Modo claro
+            </button>
+            <!-- Botão usado para alternar entre os temas claro e escuro -->
+        </header>
+
+        <nav aria-label="Perfis de usuário">
+            <!-- Região de navegação com os perfis disponíveis -->
+
+            <ul class="profile-groups">
+                <!-- Lista não ordenada que agrupa blocos relacionados aos perfis -->
+
+                <li class="profile-group">
+                    <!-- Item da lista que contém a coleção principal de perfis -->
+                    <h2 class="visually-hidden">Perfis disponíveis</h2>
+                    <!-- Título semântico da seção, oculto visualmente mas acessível a leitores de tela -->
+
+                    <ol class="profiles">
+                        <!-- Lista ordenada com os perfis na ordem em que aparecem na tela -->
+
+                        <li class="profile">
+                            <!-- Primeiro perfil da lista ordenada -->
+                            <a href="catalogo/catalogo.html" aria-label="Acessar o Perfil 1">
+                                <!-- Link clicável para acessar o perfil -->
+                                <img src="./assets/Perfil-1.jpg" alt="Avatar do Perfil 1">
+                                <!-- Imagem do avatar do perfil -->
+                                <span>Perfil 1</span>
+                                <!-- Nome do perfil exibido abaixo da imagem -->
+                            </a>
+                        </li>
+
+                        <li class="profile">
+                            <!-- Segundo perfil da lista ordenada -->
+                            <a href="catalogo/catalogo.html" aria-label="Acessar o Perfil 2">
+                                <!-- Link clicável para acessar o segundo perfil -->
+                                <img src="./assets/Perfil-2.jpg" alt="Avatar do Perfil 2">
+                                <!-- Imagem do avatar do segundo perfil -->
+                                <span>Perfil 2</span>
+                                <!-- Nome do segundo perfil -->
+                            </a>
+                        </li>
+                    </ol>
+                </li>
+            </ul>
+        </nav>
+    </main>
+
+    <script src="./script.js"></script>
+    <!-- Importa o JavaScript responsável por alternar o tema da interface -->
+</body>
+</html>

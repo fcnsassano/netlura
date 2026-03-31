@@ -1,0 +1,254 @@
+/* Reset geral para remover estilos padrão do navegador */
+* {
+    margin: 0; /* Remove a margem externa padrão de todos os elementos */
+    padding: 0; /* Remove o espaçamento interno padrão de todos os elementos */
+    box-sizing: border-box; /* Faz largura e altura incluírem padding e borda */
+}
+
+/* Variáveis reutilizáveis de cor e sombra do projeto */
+:root {
+    --netflix-red: #e50914; /* Define o vermelho principal inspirado na Netflix */
+    --netflix-red-hover: #f6121d; /* Define um tom de vermelho para estados de destaque */
+    --bg-primary: #141414; /* Define a cor de fundo principal da página */
+    --bg-secondary: #1f1f1f; /* Define a cor de fundo dos cards dos perfis */
+    --text-primary: #ffffff; /* Define a cor principal dos textos */
+    --text-secondary: #b3b3b3; /* Define a cor secundária para textos de apoio */
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.45); /* Cria uma sombra padrão para dar profundidade */
+}
+
+/* Estiliza o corpo da página e centraliza o conteúdo */
+body {
+    min-height: 100vh; /* Garante que o body ocupe pelo menos toda a altura da tela */
+    font-family: Arial, Helvetica, sans-serif; /* Define a família tipográfica principal do site */
+    background: /* Aplica camadas de fundo para criar o visual escuro cinematográfico */
+        linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.92)), /* Escurece a tela com um degradê preto */
+        radial-gradient(circle at top, rgba(229, 9, 20, 0.18), transparent 35%), /* Adiciona um brilho vermelho suave no topo */
+        var(--bg-primary); /* Usa a cor base de fundo definida nas variáveis */
+    color: var(--text-primary); /* Define a cor padrão do texto para branco */
+    display: flex; /* Ativa o Flexbox para facilitar o alinhamento do conteúdo */
+    align-items: center; /* Centraliza o conteúdo verticalmente */
+    justify-content: center; /* Centraliza o conteúdo horizontalmente */
+    padding: 24px; /* Cria um respiro interno nas bordas da tela */
+    transition: background 0.3s ease, color 0.3s ease; /* Suaviza a troca entre os temas */
+}
+
+/* Sobrescreve as variáveis e o fundo quando o modo claro estiver ativo */
+body.light-mode {
+    --bg-primary: #f5f5f5; /* Define um fundo claro para o tema light */
+    --bg-secondary: #ffffff; /* Deixa os cards com aparência clara e limpa */
+    --text-primary: #141414; /* Escurece o texto principal para manter contraste */
+    --text-secondary: #5f5f5f; /* Ajusta o texto secundário para tons de cinza no modo claro */
+    --shadow: 0 12px 30px rgba(15, 23, 42, 0.12); /* Suaviza a sombra para combinar com o tema claro */
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.92), rgba(245, 245, 245, 0.98)), /* Clareia o fundo geral da interface */
+        radial-gradient(circle at top, rgba(229, 9, 20, 0.08), transparent 35%), /* Mantém um leve destaque vermelho no topo */
+        var(--bg-primary); /* Usa a cor clara como base do fundo */
+}
+
+/* Limita a largura da área principal e centraliza os textos */
+main {
+    width: 100%; /* Faz o conteúdo ocupar toda a largura disponível */
+    max-width: 900px; /* Impede que a área principal fique larga demais */
+    text-align: center; /* Centraliza o texto dentro do container principal */
+    padding: 16px 0; /* Adiciona um pequeno respiro vertical para diferentes alturas de tela */
+}
+
+/* Espaçamento inferior do cabeçalho */
+header {
+    margin-bottom: 40px; /* Separa visualmente o título da lista de perfis */
+}
+
+/* Estilo do título principal */
+header h1 {
+    font-size: clamp(2rem, 4vw, 3.5rem); /* Faz o tamanho do título se adaptar à tela */
+    font-weight: 700; /* Deixa o título em negrito forte */
+    margin-bottom: 12px; /* Adiciona espaço entre o título e o subtítulo */
+}
+
+/* Estilo do texto de apoio abaixo do título */
+header p {
+    color: var(--text-secondary); /* Usa a cor secundária para dar menos destaque */
+    font-size: 1rem; /* Define um tamanho legível para o subtítulo */
+}
+
+/* Estiliza o botão que alterna entre os temas */
+.theme-toggle {
+    margin-top: 20px; /* Afasta o botão do texto acima */
+    padding: 10px 18px; /* Cria uma área de clique confortável */
+    border: 1px solid var(--netflix-red); /* Destaca o contorno com a cor principal da marca */
+    border-radius: 999px; /* Deixa o botão com aparência arredondada */
+    background-color: transparent; /* Mantém o fundo transparente para integrar com o layout */
+    color: var(--text-primary); /* Faz o texto acompanhar a cor do tema atual */
+    font-size: 0.95rem; /* Define um tamanho equilibrado para o botão */
+    font-weight: 600; /* Dá destaque ao texto do botão */
+    cursor: pointer; /* Mostra ao usuário que o elemento é clicável */
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease; /* Suaviza as interações visuais */
+}
+
+/* Destaca o botão quando o usuário interage com ele */
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+    background-color: var(--netflix-red); /* Preenche o botão com vermelho ao interagir */
+    color: #ffffff; /* Mantém boa legibilidade sobre o fundo vermelho */
+    transform: translateY(-2px); /* Move o botão levemente para reforçar o hover */
+    outline: none; /* Remove o contorno padrão do navegador nesse estado */
+}
+
+/* Remove marcadores da lista externa que agrupa os perfis */
+.profile-groups {
+    list-style: none; /* Remove os marcadores padrão da lista não ordenada externa */
+}
+
+/* Faz o grupo de perfis ocupar toda a largura disponível */
+.profile-group {
+    width: 100%; /* Garante que a lista interna use toda a área do container */
+}
+
+/* Oculta conteúdo visualmente, mas mantém acessível para leitores de tela */
+.visually-hidden {
+    position: absolute; /* Retira o elemento do fluxo visual da página */
+    width: 1px; /* Reduz a largura ao mínimo necessário */
+    height: 1px; /* Reduz a altura ao mínimo necessário */
+    padding: 0; /* Remove espaçamento interno */
+    margin: -1px; /* Evita que o elemento ocupe espaço visível */
+    overflow: hidden; /* Esconde qualquer conteúdo excedente */
+    clip: rect(0, 0, 0, 0); /* Recorta completamente a área visível do elemento */
+    white-space: nowrap; /* Impede quebra de linha no texto oculto */
+    border: 0; /* Remove qualquer borda residual */
+}
+
+/* Organiza os perfis em uma grade adaptável para vários tamanhos de tela */
+.profiles {
+    list-style: none; /* Remove a numeração visual da lista ordenada */
+    display: grid; /* Usa Grid para distribuir melhor os cards em diferentes devices */
+    grid-template-columns: repeat(auto-fit, minmax(160px, 220px)); /* Cria colunas automáticas conforme o espaço disponível */
+    justify-content: center; /* Centraliza a grade dentro da área principal */
+    gap: clamp(16px, 3vw, 28px); /* Ajusta o espaçamento entre os cards conforme a largura da tela */
+}
+
+/* Define a largura base de cada item da lista */
+.profile {
+    width: 100%; /* Faz cada item ocupar toda a largura da coluna do grid */
+}
+
+/* Estiliza o link que envolve cada perfil */
+.profile a {
+    display: flex; /* Usa Flexbox para organizar imagem e nome em coluna */
+    flex-direction: column; /* Empilha imagem e texto verticalmente */
+    align-items: center; /* Centraliza os itens na horizontal */
+    gap: 14px; /* Cria espaço entre a imagem e o nome do perfil */
+    text-decoration: none; /* Remove o sublinhado padrão dos links */
+    color: var(--text-secondary); /* Define a cor inicial do texto do perfil */
+    background-color: var(--bg-secondary); /* Aplica um fundo escuro ao card */
+    border: 2px solid transparent; /* Cria uma borda invisível para evitar salto no hover */
+    border-radius: 12px; /* Arredonda os cantos do card */
+    padding: 18px; /* Adiciona espaço interno dentro do card */
+    min-height: 100%; /* Faz o card preencher toda a altura disponível da coluna */
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease; /* Suaviza as animações de interação */
+    box-shadow: var(--shadow); /* Aplica a sombra padrão ao card */
+}
+
+/* Efeito visual quando o usuário passa o mouse ou navega pelo teclado */
+.profile a:hover,
+.profile a:focus-visible {
+    transform: translateY(-6px) scale(1.02); /* Move e amplia levemente o card para destacar */
+    border-color: var(--netflix-red); /* Destaca a borda com o vermelho principal */
+    color: var(--text-primary); /* Clareia o texto para reforçar o foco */
+    box-shadow: 0 18px 40px rgba(229, 9, 20, 0.22); /* Intensifica a sombra com tom avermelhado */
+    outline: none; /* Remove o contorno padrão do navegador nesse estado */
+}
+
+/* Ajusta a imagem do avatar dentro do card */
+.profile img {
+    width: 100%; /* Faz a imagem ocupar toda a largura do card */
+    aspect-ratio: 1 / 1; /* Mantém a imagem em formato quadrado */
+    object-fit: cover; /* Recorta a imagem sem deformá-la */
+    border-radius: 10px; /* Arredonda os cantos da imagem */
+    display: block; /* Remove pequenos espaços extras abaixo da imagem */
+}
+
+/* Estiliza o nome exibido abaixo de cada avatar */
+.profile span {
+    font-size: 1.1rem; /* Define um tamanho um pouco maior para o nome */
+    font-weight: 600; /* Deixa o nome com destaque sem exagero */
+}
+
+/* Ajustes para notebooks e desktops maiores */
+@media (min-width: 1024px) {
+    main {
+        max-width: 1100px; /* Permite um aproveitamento melhor do espaço em telas largas */
+    }
+
+    .profiles {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 240px)); /* Aumenta levemente os cards em telas grandes */
+    }
+}
+
+/* Ajustes para tablets em modo retrato ou paisagem */
+@media (max-width: 1023px) {
+    body {
+        padding: 20px; /* Reduz um pouco o espaçamento externo em telas médias */
+    }
+
+    header {
+        margin-bottom: 32px; /* Diminui a distância entre o cabeçalho e os perfis */
+    }
+
+    header p {
+        font-size: 0.95rem; /* Ajusta o texto de apoio para melhor leitura em tablets */
+    }
+}
+
+/* Ajustes para celulares e telas pequenas */
+@media (max-width: 767px) {
+    body {
+        padding: 16px; /* Reduz o espaçamento lateral para aproveitar melhor a tela */
+        align-items: flex-start; /* Posiciona o conteúdo mais ao topo em telas baixas */
+    }
+
+    main {
+        padding-top: 24px; /* Adiciona respiro no topo em dispositivos móveis */
+    }
+
+    header {
+        margin-bottom: 24px; /* Diminui a distância entre o cabeçalho e os perfis no mobile */
+    }
+
+    header h1 {
+        font-size: clamp(1.8rem, 7vw, 2.4rem); /* Ajusta melhor o título para telas menores */
+    }
+
+    .theme-toggle {
+        width: 100%; /* Faz o botão ocupar melhor o espaço em telas pequenas */
+        max-width: 220px; /* Evita que ele fique largo demais no mobile */
+    }
+
+    .profiles {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); /* Faz a grade se adaptar melhor ao espaço reduzido */
+        gap: 16px; /* Reduz o espaço entre os cards em telas pequenas */
+    }
+
+    .profile a {
+        padding: 14px; /* Deixa o card mais compacto para caber melhor no mobile */
+    }
+}
+
+/* Ajustes extras para celulares muito pequenos */
+@media (max-width: 480px) {
+    body {
+        padding: 12px; /* Diminui ainda mais as bordas externas em telas estreitas */
+    }
+
+    .profiles {
+        grid-template-columns: 1fr; /* Empilha os cards em uma única coluna */
+    }
+
+    .profile {
+        max-width: 280px; /* Limita a largura do card para não ficar exagerado */
+        margin: 0 auto; /* Centraliza cada card individualmente */
+    }
+
+    .profile span {
+        font-size: 1rem; /* Reduz levemente o nome do perfil para telas muito pequenas */
+    }
+}
